@@ -1,0 +1,57 @@
+import streamlit as st
+import pandas as pd
+import numpy as np
+
+st.title("My First Streamlit App")
+st.write("Hello Anjali")
+st.text("Lets Start")
+
+name=st.text_input("enter name:")
+if st.button("Greet"):
+   st.success(f"hello,{name}")
+
+   #chart
+   df=pd.DataFrame(np.random.randn(10,2),columns=['A','B'])
+
+
+   st.line_chart(df)
+   st.bar_chart(df)
+
+
+
+st.sidebar.title("Navigation")
+
+st.sidebar.image(
+    "https://picsum.photos/400/300",
+    caption="Sidebar Image",
+    use_container_width=True
+)
+
+st.write("Main page content")
+
+st.title("CSV Viewer")
+
+#csv
+upload_csv=st.file_uploader("upload csv",type='csv')
+if upload_csv:
+      df=pd.read_csv(upload_csv)
+      st.dataframe(df)
+
+
+st.header("this is header")
+st.subheader("this is subheader")
+
+st.markdown("**BOLD**, *ITALIC*,'code' [link](http://streamlit.io)")
+st.code("for i in range (5),print(i)", language="python") 
+
+
+st.text_input("what is your name?")
+st.text_area("write something.....")
+st.number_input("pick a number",min_value=100)
+st.slider("choose a range",0,100)
+st.selectbox("select a fruit", ["apple","banana","mango"])
+st.multiselect("choose toppings", ["cheese","tomato","olives"])
+st.radio("pick one",["option A","option B"])
+st.checkbox("agreed")
+
+import matplotlib.pyplot as plt
